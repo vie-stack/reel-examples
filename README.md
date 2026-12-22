@@ -2,7 +2,7 @@
 
 Example videos made with [reel](https://github.com/vie-stack/reel) in the short-video formats
 people share most: captions, countdowns, before/after, quotes, data stories, memes, maps, app
-reveals, challenges and recipes. Each folder is one project, listed in Reel Studio's **Gallery**
+reveals, challenges, recipes and doodles. Each folder is one project, listed in Reel Studio's **Gallery**
 ([vie-stack/reel-gallery](https://github.com/vie-stack/reel-gallery) links to it): open it there
 and you get a copy to edit, in the online studio or in `reel studio`.
 
@@ -18,6 +18,7 @@ and you get a copy to edit, in the online studio or in `reel studio`.
 | [app-reveal](app-reveal/) | 16:9, 12 s | A phone mockup with callouts that point at what comes alive |
 | [challenge-tracker](challenge-tracker/) | 9:16, 14 s | Day 1 to day 30: a counter, a filling grid, milestones |
 | [recipe-steps](recipe-steps/) | 9:16, 15.5 s | Recipe steps, each with a drawing and a timer ring |
+| [doodle](doodle/) | 16:9, 15 s | A hand-drawn explainer: a bulb, a checklist and a cup sketched stroke by stroke on squared paper |
 
 Every example is in English and Vietnamese (the `lang` input prop: Reel Studio's Inputs panel, or
 `props` in `scene.ts`), and draws everything in code: no images, fonts or sounds to fetch. All
