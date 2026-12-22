@@ -1,0 +1,26 @@
+{
+  "en": {
+    "kicker": "TOP 5",
+    "title": "Small habits for a calmer morning",
+    "outro": "Which one will you try first?",
+    "items": [
+      { "title": "Open a window", "note": "Fresh air before any screen" },
+      { "title": "Drink a glass of water", "note": "Before the first coffee" },
+      { "title": "Write three lines", "note": "What today is for" },
+      { "title": "Stretch for two minutes", "note": "Neck, back and shoulders" },
+      { "title": "Lay out tomorrow tonight", "note": "Fewer choices at 7 am" }
+    ]
+  },
+  "vi": {
+    "kicker": "TOP 5",
+    "title": "Thói quen cho buổi sáng nhẹ nhàng",
+    "outro": "Bạn sẽ thử điều nào trước?",
+    "items": [
+      { "title": "Mở cửa sổ", "note": "Hít thở trước khi nhìn màn hình" },
+      { "title": "Uống một ly nước", "note": "Trước ly cà phê đầu tiên" },
+      { "title": "Viết ba dòng", "note": "Hôm nay để làm gì" },
+      { "title": "Giãn cơ hai phút", "note": "Cổ, lưng và vai" },
+      { "title": "Chuẩn bị từ tối hôm trước", "note": "Bớt phải chọn lúc 7 giờ sáng" }
+    ]
+  }
+}
