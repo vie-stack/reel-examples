@@ -19,6 +19,7 @@ and you get a copy to edit, in the online studio or in `reel studio`.
 | [challenge-tracker](challenge-tracker/) | 9:16, 14 s | Day 1 to day 30: a counter, a filling grid, milestones |
 | [recipe-steps](recipe-steps/) | 9:16, 15.5 s | Recipe steps, each with a drawing and a timer ring |
 | [doodle](doodle/) | 16:9, 15 s | A hand-drawn explainer: a bulb, a checklist and a cup sketched stroke by stroke on squared paper |
+| [infographic](infographic/) | 16:9, 15 s | A data infographic: a count-up, pictograms, a donut, bars and a step flow, from input props |
 
 Every example is in English and Vietnamese (the `lang` input prop: Reel Studio's Inputs panel, or
 `props` in `scene.ts`), and draws everything in code: no images, fonts or sounds to fetch. All
