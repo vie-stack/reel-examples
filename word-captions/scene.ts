@@ -12,6 +12,9 @@ const H = 1920;
 const FPS = 30;
 const LENGTH = 15 * FPS;
 const SIDE = 96;
+// The highlight's padding around the word being said, and the most that word grows.
+const PAD = 12;
+const POP = 1.08;
 const COPY = {
   en: {
     tag: "MONDAY NOTES",
@@ -79,34 +82,40 @@ export default defineComposition({
         const box = s.node({ name: "highlight", h: 0, radius: 14, color: props.accent });
         let size = 104;
         const measure = () => group.map((w) => s.measure(w.toUpperCase(), { fontSize: size, fontWeight: 900 }).width);
-        const gap = () => size * 0.42;
+        // The space between two words: a word space, the highlight's padding on both sides, and
+        // room for either word to grow to POP times its size around its middle. So the box of
+        // the word being said never reaches its neighbors, and a space always shows between them.
+        const gaps = (widths: number[]) => widths.slice(1).map((w, i) => size * 0.3 + 2 * PAD + ((widths[i]! + w) * (POP - 1)) / 2);
+        const width = (widths: number[]) => widths.reduce((a, b) => a + b, 0) + gaps(widths).reduce((a, b) => a + b, 0);
         let widths = measure();
-        while (widths.reduce((a, b) => a + b, 0) + gap() * (group.length - 1) > W - 2 * SIDE && size > 56) {
+        while (width(widths) * POP > W - 2 * SIDE && size > 56) {
           size -= 4;
           widths = measure();
         }
-        const total = widths.reduce((a, b) => a + b, 0) + gap() * (group.length - 1);
-        let x = (W - total) / 2;
+        const between = gaps(widths);
+        let x = (W - width(widths)) / 2;
         const y = 1360;
         const nodes = group.map((w, i) => {
           const node = s.node({ name: `word ${w}`, x, y, text: w.toUpperCase(), fontSize: size, fontWeight: 900, color: "#ffffff" });
-          x += widths[i]! + gap();
+          x += widths[i]! + (between[i] ?? 0);
           return node;
         });
         const lineH = Math.round(size * 1.2);
         return (local) => {
           const at = Math.min(group.length - 1, Math.floor(local / per));
           const pop = spring({ frame: local - at * per, fps: FPS, config: { damping: 12, stiffness: 220 } });
-          const enter = spring({ frame: local, fps: FPS, config: { damping: 14, stiffness: 200 } });
+          // Two frames in, so a group is already showing on its first frame: no empty frame between groups.
+          const enter = spring({ frame: local + 2, fps: FPS, config: { damping: 14, stiffness: 200 } });
           nodes.forEach((n, i) => {
             n.y = y + interpolate(enter, [0, 1], [40, 0]);
             n.alpha = interpolate(enter, [0, 1], [0, 1]);
             n.color = i === at ? "#111111" : "#ffffff";
-            n.scale = i === at ? interpolate(pop, [0, 1], [0.85, 1.08]) : 1;
+            // The spring overshoots: clamp it so the word stays inside the room it has.
+            n.scale = i === at ? Math.min(POP, interpolate(pop, [0, 1], [0.85, 1.06])) : 1;
           });
           const cur = nodes[at]!;
-          box.x = cur.x - 12;
-          box.w = widths[at]! + 24;
+          box.x = cur.x - PAD;
+          box.w = widths[at]! + 2 * PAD;
           box.y = cur.y - 6;
           box.h = lineH + 12;
           box.scale = cur.scale;

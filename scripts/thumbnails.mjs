@@ -22,7 +22,7 @@ const FRAMES = {
   "stats-story": 200,
   "top-five": 400,
   "travel-route": 330,
-  "word-captions": 125,
+  "word-captions": 160,
 };
 
 function reel(dir, ...rest) {
