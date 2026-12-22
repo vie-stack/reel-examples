@@ -16,6 +16,7 @@ const FRAMES = {
   "app-reveal": 330,
   "before-after": 190,
   "challenge-tracker": 220,
+  "chat": 300,
   "doodle": 440,
   "infographic": 440,
   "pov-meme": 260,
