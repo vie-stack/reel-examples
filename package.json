@@ -1,0 +1,22 @@
+{
+  "name": "reel-examples",
+  "private": true,
+  "description": "Example videos made with reel, one project per folder, listed in Reel Studio's Gallery",
+  "license": "MIT-0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "lint": "oxlint",
+    "typecheck": "tsc -p .",
+    "check": "node scripts/check.mjs",
+    "render": "node scripts/check.mjs --render",
+    "thumbnails": "node scripts/thumbnails.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^5.9.3"
+  }
+}

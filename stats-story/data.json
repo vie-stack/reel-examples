@@ -1,0 +1,63 @@
+{
+  "loaves": 12480,
+  "seasons": [
+    2210,
+    3050,
+    3640,
+    3580
+  ],
+  "regulars": [
+    40,
+    85,
+    130,
+    190,
+    260,
+    340
+  ],
+  "en": {
+    "kicker": "YEAR ONE",
+    "title": "A tiny corner bakery",
+    "loavesLabel": "loaves baked",
+    "seasonsTitle": "Loaves by season",
+    "regularsTitle": "Regulars, every other month",
+    "endBig": "×8.5",
+    "endSmall": "more regulars than in January",
+    "seasons": [
+      "Win",
+      "Spr",
+      "Sum",
+      "Aut"
+    ],
+    "months": [
+      "Jan",
+      "Mar",
+      "May",
+      "Jul",
+      "Sep",
+      "Nov"
+    ]
+  },
+  "vi": {
+    "kicker": "NĂM ĐẦU TIÊN",
+    "title": "Tiệm bánh nhỏ đầu ngõ",
+    "loavesLabel": "ổ bánh đã nướng",
+    "seasonsTitle": "Số bánh theo mùa",
+    "regularsTitle": "Khách quen qua từng tháng",
+    "endBig": "×8,5",
+    "endSmall": "khách quen so với tháng Một",
+    "seasons": [
+      "Đông",
+      "Xuân",
+      "Hạ",
+      "Thu"
+    ],
+    "months": [
+      "T1",
+      "T3",
+      "T5",
+      "T7",
+      "T9",
+      "T11"
+    ]
+  }
+}

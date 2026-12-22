@@ -1,0 +1,28 @@
+{
+  // Types come from the reel checkout in .reel-cli (see README): its source, as reel's own
+  // repository reads it, until @js-stack/reel is on npm.
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "types": ["node"],
+    "paths": {
+      "@js-stack/reel": ["./.reel-cli/packages/reel/src/index.ts"],
+      "@js-stack/reel/*": ["./.reel-cli/packages/reel/src/*.ts"],
+      "@js-stack/renderer": ["./.reel-cli/.stack/packages/renderer/src/index.ts"],
+      "@js-stack/renderer/subpixel": ["./.reel-cli/.stack/packages/renderer/src/subpixel.ts"],
+      "@js-stack/renderer/resize": ["./.reel-cli/.stack/packages/renderer/src/resize.ts"],
+      "@vie-stack/focus": ["./.reel-cli/.stack/packages/focus/src/index.ts"]
+    }
+  },
+  "include": ["*/scene.ts"]
+}

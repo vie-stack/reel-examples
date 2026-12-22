@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "import"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": ["**/node_modules/**", ".reel-cli/**", "out/**"],
+  "rules": {
+    // Small helpers stay next to their only use.
+    "unicorn/consistent-function-scoping": "off"
+  }
+}

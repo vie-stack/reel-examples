@@ -1,0 +1,48 @@
+name: Check
+
+# Every pull request and push to main: the scripts and scenes pass oxlint and TypeScript, every
+# example passes `reel check` in each of its languages with no problem at all, and each one
+# renders to MP4 (kept as the run's artifact).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18
+      # reel from its repository until @js-stack/reel is on npm: the CLI, and the types the
+      # scenes are checked against (tsconfig.json reads them from .reel-cli).
+      - uses: actions/checkout@v4
+        with:
+          repository: vie-stack/reel
+          path: .reel-cli
+          submodules: recursive
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: .reel-cli/package.json
+      - run: pnpm install --frozen-lockfile
+        working-directory: .reel-cli
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Check and render every example
+        run: node scripts/check.mjs --render
+        env:
+          REEL_CHROME: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renders
+          path: out/*.mp4
+          if-no-files-found: ignore
