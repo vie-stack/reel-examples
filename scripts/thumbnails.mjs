@@ -17,6 +17,7 @@ const FRAMES = {
   "before-after": 190,
   "challenge-tracker": 220,
   "doodle": 440,
+  "infographic": 440,
   "pov-meme": 260,
   "quote-card": 150,
   "recipe-steps": 270,
