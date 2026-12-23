@@ -52,12 +52,12 @@ const COPY = {
     title: "Cà phê qua những con số",
     subtitle: "Một năm cà phê ở một thị trấn nhỏ",
     year: "Trong một năm",
-    unit: "ly cà phê được pha trong thị trấn",
+    unit: "ly cà phê pha trong thị trấn",
     daily: "Mỗi ngày",
     of: (n: string) => `${n} trên 10`,
     people: "người lớn uống ít nhất một ly cà phê mỗi ngày",
     mix: "Mọi người gọi gì",
-    mixNames: ["Espresso", "Cà phê phin", "Ủ lạnh", "Khác"],
+    mixNames: ["Espresso", "Phin", "Ủ lạnh", "Khác"],
     ages: "Số ly mỗi ngày, theo tuổi",
     ageNames: ["18–29", "30–44", "45–64", "65+"],
     flow: "Từ hạt đến ly",
@@ -176,7 +176,7 @@ export default defineComposition({
     const cards: { node: Node; at: number; y: number }[] = [];
     const card = (name: string, x: number, row: { y: number; h: number }, w: number, at: number, heading: string) => {
       const node = stage.node({ name, x, y: row.y, w, h: row.h, color: CARD, radius: 16 });
-      stage.node({ name: `${name} heading`, x: PAD, y: 26, w: w - 2 * PAD, text: heading, fontSize: 26, fontWeight: 700, color: MUTED }, node);
+      stage.node({ name: `${name} heading`, x: PAD, y: 26, w: w - 2 * PAD, text: heading, fontSize: 30, fontWeight: 700, color: MUTED }, node);
       cards.push({ node, at, y: row.y });
       return node;
     };
@@ -184,7 +184,7 @@ export default defineComposition({
     // Header: the title and a line under it.
     const title = stage.node({ name: "title", x: LEFT, y: 56, w: 1728, text: or(props.title, copy.title), fontSize: 68, fontWeight: 800, color: INK });
     shrinkToFit(stage, title, 44);
-    const subtitle = stage.node({ name: "subtitle", x: LEFT, y: 148, w: 1728, text: copy.subtitle, fontSize: 30, color: MUTED });
+    const subtitle = stage.node({ name: "subtitle", x: LEFT, y: 142, w: 1728, text: copy.subtitle, fontSize: 34, color: MUTED });
     const rule = stage.node({ name: "rule", x: LEFT, y: 190, w: 0, h: 4, color: accent });
 
     // 1. A big number that counts up (frames 30 to 105).
@@ -193,17 +193,17 @@ export default defineComposition({
     const cupDecimals = decimalsOf(cups);
     const count = stage.node({ name: "cups", x: PAD, y: 80, w: COL - 2 * PAD, text: format(cups, cupDecimals, vi), fontSize: 96, fontWeight: 800, color: accent }, yearCard);
     shrinkToFit(stage, count, 48);
-    const unit = stage.node({ name: "cups label", x: PAD, y: 194, w: COL - 2 * PAD, text: or(props.unit, copy.unit), fontSize: 30, lineHeight: 38, wrap: true, maxLines: 2, color: INK }, yearCard);
-    shrinkToFit(stage, unit, 24);
+    const unit = stage.node({ name: "cups label", x: PAD, y: 194, w: COL - 2 * PAD, text: or(props.unit, copy.unit), fontSize: 34, lineHeight: 42, wrap: true, maxLines: 2, color: INK }, yearCard);
+    shrinkToFit(stage, unit, 26);
 
     // 2. Ten people, `daily` of them marked one by one (frames 78 to 170).
     const pictoW = 2 * COL + GAP;
     const dailyCard = card("daily card", colX(1), ROW1, pictoW, 78, copy.daily);
     const daily = Math.round(Math.max(0, Math.min(10, props.daily)));
-    const share = stage.node({ name: "daily share", x: PAD, y: 72, w: 380, text: copy.of(String(daily)), fontSize: 88, fontWeight: 800, color: accent }, dailyCard);
+    const share = stage.node({ name: "daily share", x: PAD, y: 72, w: 392, text: copy.of(String(daily)), fontSize: 88, fontWeight: 800, color: accent }, dailyCard);
     shrinkToFit(stage, share, 48);
-    const people = stage.node({ name: "daily label", x: PAD, y: 184, w: 380, text: copy.people, fontSize: 30, lineHeight: 38, wrap: true, maxLines: 2, color: INK }, dailyCard);
-    shrinkToFit(stage, people, 24);
+    const people = stage.node({ name: "daily label", x: PAD, y: 180, w: 392, text: copy.people, fontSize: 34, lineHeight: 42, wrap: true, maxLines: 2, color: INK }, dailyCard);
+    shrinkToFit(stage, people, 26);
     const figures = Array.from({ length: 10 }, (_, i) =>
       path(stage, { name: `person ${i + 1}`, x: pictoW - PAD - 10 * 48 - 9 * 20 + i * 68, y: 120, w: 48, h: 96, d: PERSON, fill: TRACK }, dailyCard),
     );
@@ -214,8 +214,8 @@ export default defineComposition({
     const mixTotal = mixValues.reduce((a, b) => a + b, 0) || 1;
     const mixDecimals = Math.max(...mixValues.map(decimalsOf));
     const tints = [0, 0.3, 0.55, 0.75].map((t) => mix(accent, CARD, t));
-    const D = 208;
-    const donutY = 96;
+    const D = 184;
+    const donutY = 104;
     let at = 0;
     const slices = mixValues.map((v, i) => {
       const start = at;
@@ -224,15 +224,15 @@ export default defineComposition({
       return { shape, start, end: at, from: 172 + i * 18 };
     });
     const names = [props.mixName1, props.mixName2, props.mixName3, props.mixName4].map((n, i) => or(n, copy.mixNames[i]!));
-    const keyX = PAD + D + 32;
+    const keyX = PAD + D + 28;
     const keyW = COL - PAD - keyX;
     const keys = mixValues.map((v, i) => {
-      const y = donutY + D / 2 - 2 * 52 + i * 52 + 8;
-      const row = stage.node({ name: `key ${i + 1}`, x: keyX, y, w: keyW, h: 36 }, mixCard);
-      stage.node({ name: `key ${i + 1} swatch`, x: 0, y: 9, w: 18, h: 18, radius: 4, color: tints[i] }, row);
-      const name = stage.node({ name: `key ${i + 1} name`, x: 30, y: 0, w: keyW - 30 - 84, text: names[i]!, fontSize: 26, color: INK }, row);
-      shrinkToFit(stage, name, 24);
-      stage.node({ name: `key ${i + 1} value`, x: keyW - 80, y: 0, w: 80, text: `${format(v, mixDecimals, vi)}%`, fontSize: 26, fontWeight: 700, color: INK, textAlign: "right" }, row);
+      const y = donutY + D / 2 - 2 * 56 + i * 56 + 6;
+      const row = stage.node({ name: `key ${i + 1}`, x: keyX, y, w: keyW, h: 44 }, mixCard);
+      stage.node({ name: `key ${i + 1} swatch`, x: 0, y: 11, w: 20, h: 20, radius: 4, color: tints[i] }, row);
+      const name = stage.node({ name: `key ${i + 1} name`, x: 32, y: 0, w: keyW - 32 - 108, text: names[i]!, fontSize: 30, color: INK }, row);
+      shrinkToFit(stage, name, 26);
+      stage.node({ name: `key ${i + 1} value`, x: keyW - 92, y: 0, w: 92, text: `${format(v, mixDecimals, vi)}%`, fontSize: 30, fontWeight: 700, color: INK, textAlign: "right" }, row);
       return row;
     });
 
@@ -242,15 +242,15 @@ export default defineComposition({
     const ageMax = Math.max(...ageValues) || 1;
     const ageDecimals = Math.max(1, ...ageValues.map(decimalsOf));
     const ageNames = [props.ageName1, props.ageName2, props.ageName3, props.ageName4].map((n, i) => or(n, copy.ageNames[i]!));
-    const barX = PAD + 104;
-    const barMax = COL - PAD - barX - 76;
+    const barX = PAD + 108;
+    const barMax = COL - PAD - barX - 80;
     const bars = ageValues.map((v, i) => {
-      const y = 104 + i * 54;
-      const label = stage.node({ name: `age ${i + 1} name`, x: PAD, y, w: 96, text: ageNames[i]!, fontSize: 26, color: INK }, ageCard);
-      shrinkToFit(stage, label, 24);
-      stage.node({ name: `age ${i + 1} track`, x: barX, y: y + 4, w: barMax, h: 28, radius: 6, color: TRACK }, ageCard);
-      const bar = stage.node({ name: `age ${i + 1} bar`, x: barX, y: y + 4, w: 0, h: 28, radius: 6, color: v === ageMax ? accent : tints[1] }, ageCard);
-      const value = stage.node({ name: `age ${i + 1} value`, x: barX + barMax + 12, y, w: 64, text: format(v, ageDecimals, vi), fontSize: 26, fontWeight: 700, color: INK, textAlign: "right" }, ageCard);
+      const y = 100 + i * 58;
+      const label = stage.node({ name: `age ${i + 1} name`, x: PAD, y, w: 100, text: ageNames[i]!, fontSize: 30, color: INK }, ageCard);
+      shrinkToFit(stage, label, 26);
+      stage.node({ name: `age ${i + 1} track`, x: barX, y: y + 4, w: barMax, h: 30, radius: 6, color: TRACK }, ageCard);
+      const bar = stage.node({ name: `age ${i + 1} bar`, x: barX, y: y + 4, w: 0, h: 30, radius: 6, color: v === ageMax ? accent : tints[1] }, ageCard);
+      const value = stage.node({ name: `age ${i + 1} value`, x: barX + barMax + 12, y, w: 68, text: format(v, ageDecimals, vi), fontSize: 30, fontWeight: 700, color: INK, textAlign: "right" }, ageCard);
       return { bar, value, v, from: 236 + i * 8 };
     });
 
@@ -268,8 +268,8 @@ export default defineComposition({
       const cx = PAD + cell * (i + 0.5);
       const dot = stage.node({ name: `step ${i + 1}`, x: cx - R, y: cy - R, w: 2 * R, h: 2 * R, radius: R, color: accent }, flowCard);
       stage.node({ name: `step ${i + 1} number`, x: 0, y: R - 18, w: 2 * R, text: String(i + 1), fontSize: 30, lineHeight: 36, fontWeight: 800, color: CARD, textAlign: "center" }, dot);
-      const label = stage.node({ name: `step ${i + 1} name`, x: cx - cell / 2 + 4, y: cy + R + 16, w: cell - 8, text: name, fontSize: 26, lineHeight: 32, wrap: true, maxLines: 2, color: INK, textAlign: "center" }, flowCard);
-      shrinkToFit(stage, label, 24);
+      const label = stage.node({ name: `step ${i + 1} name`, x: cx - cell / 2 + 4, y: cy + R + 16, w: cell - 8, text: name, fontSize: 30, lineHeight: 36, wrap: true, maxLines: 2, color: INK, textAlign: "center" }, flowCard);
+      shrinkToFit(stage, label, 26);
       return { dot, label, from: 300 + i * 18 };
     });
 
@@ -281,7 +281,7 @@ export default defineComposition({
     const lines = Math.max(1, stage.fit(takeaway).lines.length);
     takeaway.y = lines > 1 ? 872 : 892;
     mark.y = takeaway.y + 6;
-    const source = stage.node({ name: "source", x: LEFT + 32, y: takeaway.y + lines * takeaway.lineHeight + 12, w: 1728 - 32, text: or(props.source, copy.source), fontSize: 24, color: MUTED });
+    const source = stage.node({ name: "source", x: LEFT + 32, y: takeaway.y + lines * takeaway.lineHeight + 12, w: 1728 - 32, text: or(props.source, copy.source), fontSize: 28, color: MUTED });
 
     return (frame) => {
       const fade = (from: number, to: number) => interpolate(frame, [from, to], [0, 1], { easing: SMOOTH });
