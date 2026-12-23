@@ -1,0 +1,38 @@
+{
+  "en": {
+    "contact": "Mira Holt",
+    "online": "online",
+    "typing": "typing…",
+    "today": "Today",
+    "seen": "Seen 21:42",
+    "placeholder": "Message",
+    "messages": [
+      { "from": "them", "text": "Hey! Are you still coming tonight?", "at": 1.2 },
+      { "from": "me", "text": "Yes! Leaving in five minutes", "at": 2.6 },
+      { "from": "them", "text": "Perfect. We got the big table by the window, and the band only starts at nine, so take your time.", "at": 4.6 },
+      { "from": "me", "text": "🙌🙌", "at": 6.0 },
+      { "from": "them", "text": "Should I order the spicy noodles for you?", "at": 7.8 },
+      { "from": "me", "text": "Yes please, extra spicy!", "at": 9.2 },
+      { "from": "them", "text": "Done. See you soon!", "at": 10.4 },
+      { "from": "me", "text": "On my way", "at": 11.6 }
+    ]
+  },
+  "vi": {
+    "contact": "Minh Thư",
+    "online": "đang hoạt động",
+    "typing": "đang soạn tin…",
+    "today": "Hôm nay",
+    "seen": "Đã xem 21:42",
+    "placeholder": "Nhắn tin",
+    "messages": [
+      { "from": "them", "text": "Ê! Tối nay cậu vẫn đến chứ?", "at": 1.2 },
+      { "from": "me", "text": "Có chứ! Năm phút nữa tớ đi", "at": 2.6 },
+      { "from": "them", "text": "Tuyệt. Bọn tớ giữ được bàn lớn cạnh cửa sổ rồi, chín giờ ban nhạc mới chơi nên cứ thong thả nhé.", "at": 4.6 },
+      { "from": "me", "text": "🙌🙌", "at": 6.0 },
+      { "from": "them", "text": "Tớ gọi mì cay cho cậu luôn nhé?", "at": 7.8 },
+      { "from": "me", "text": "Gọi giúp tớ, thật cay vào!", "at": 9.2 },
+      { "from": "them", "text": "Xong rồi. Lát gặp nhé!", "at": 10.4 },
+      { "from": "me", "text": "Tớ đang tới đây", "at": 11.6 }
+    ]
+  }
+}
